@@ -1,0 +1,40 @@
+menu()
+{
+    clear
+    echo "ASApp — Addressbook in Shell App"
+    echo
+    echo "Options:"
+    echo "1. Search"
+    echo "2. Add"
+    echo "3. Remove/Edit"
+    echo
+    read -rp "Select an option (1-3): " OPTION
+}
+
+search()
+{
+    while :
+    do
+        clear
+        echo Search Addressbook
+        echo
+        read -rp "Enter search query (leave empty to cancel): " QUERY
+        if [ -z "$QUERY" ]; then
+            clear
+            break
+        else
+            TASKS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")")"
+            if grep -iq "$QUERY" "$TASKS_DIR/../db/records.csv"; then
+                clear
+                echo "Found matching records with '$QUERY':"
+                echo
+                grep -i "$QUERY" "$TASKS_DIR/../db/records.csv"
+                echo
+            else
+                clear
+                echo "No matching records found for '$QUERY'."
+                echo
+            fi
+        fi
+    done
+}

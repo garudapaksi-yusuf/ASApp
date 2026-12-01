@@ -1,20 +1,15 @@
-echo
-echo ASApp — Addressbook in Shell App
-echo
-echo Options:
-echo 1. Search
-echo 2. Add
-echo 3. Remove/Edit
-echo
-read -n 1 -rp "Select option number: " OPTION
-sleep 1
+. ./lib/tasks.lib
+
+clear
 while :
 do
+    menu
     case $OPTION in
         1)
-            clear
-            echo $OPTION
-            break
+            search
+            ;;
+        2)
+            add
             ;;
     esac
 done
