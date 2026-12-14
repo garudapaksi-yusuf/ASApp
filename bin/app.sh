@@ -1,30 +1,31 @@
+# use bash executable to run the app
 #!/usr/bin/env bash
 
 # change to directory of the app (currently executing sourced script)
 # and print the physical working directory
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # parent directory path of the app
-APP_ROOT="$(dirname "$APP_DIR")"
+PARENT_DIR="$(dirname "$APP_DIR")"
 
-. "$APP_ROOT/lib/utils.sh"
+# source utils library file
+. "$PARENT_DIR/lib/utils.lib"
 
 main_menu() {
-    clear_screen
+    clear
     printf 'ASApp — Addressbook in Shell App\n'
+    # '%s' to avoid detecting '-' as flag/option
+    # '\n' to add newline at the end of the string
     printf '%s\n' "--------------------------------"
     printf 'Options:\n'
     printf '1. Search\n2. Add\n3. Remove/Edit\n4. Exit\n\n'
 }
 
 init() {
-    if [[ ! -f "$DATABASE" ]]; then
-        printf 'Error: database not found: %s\n' "$DATABASE" >&2
-        return 1
-    fi
-
     local OPTION
     while :; do
         main_menu
+        # set raw input to disable backlash escaping
+        # prompt user input without trailing newline
         read -r -p "Select an option (1-4): " OPTION
 
         while :; do
@@ -50,11 +51,12 @@ init() {
                 remove_edit
                 ;;
             4)
-                clear_screen
+                clear
+                # terminate test with successful exit status
                 return 0
                 ;;
         esac
     done
 }
 
-init "$@"
+init
